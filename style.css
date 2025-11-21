@@ -1,0 +1,231 @@
+:root {
+    --primary-color: #ff385c;
+    --primary-hover: #e00b41;
+    --text-dark: #222222;
+    --text-light: #717171;
+    --bg-light: #ffffff;
+    --bg-secondary: #f7f7f7;
+    --border-color: #dddddd;
+    --card-radius: 12px;
+
+    --card-base-width: 240px; 
+    --font-stack: Circular, -apple-system, BlinkMacSystemFont, Roboto, Helvetica Neue, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+.main-header {
+    position: sticky;
+    top: 0;
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 24px;
+    z-index: 100;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+}
+
+.header-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 24px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.filters-container {
+    max-width: 1280px;
+    margin: 20px auto 0;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sort-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+.sort-form select {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    outline: none;
+}
+
+.main-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+
+.listings-grid {
+    display: grid;
+   
+    grid-template-columns: repeat(auto-fill, minmax(var(--card-base-width), 1fr));
+    gap: 30px 24px;
+   
+    justify-content: center; 
+}
+
+
+.listing-card {
+    cursor: pointer;
+    position: relative;
+
+    max-width: 320px; 
+
+    margin: 0 auto; 
+    width: 100%;
+}
+
+.listing-image-container {
+    position: relative;
+
+    aspect-ratio: 1 / 0.95; 
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    margin-bottom: 12px;
+    background-color: var(--bg-secondary);
+}
+
+
+.listing-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.3s ease;
+}
+
+.listing-card:hover .listing-image-container img {
+    transform: scale(1.05);
+}
+
+.listing-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.listing-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listing-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.listing-details {
+    color: var(--text-light);
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listing-price {
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.price-amount {
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.pagination-container {
+    margin-top: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.page-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.page-link:hover {
+    background-color: var(--bg-secondary);
+}
+
+.page-link.active {
+    background-color: var(--text-dark);
+    color: white;
+    cursor: default;
+}
+
+.page-nav {
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-dark);
+    padding: 0 12px;
+}
